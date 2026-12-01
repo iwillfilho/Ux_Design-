@@ -1,0 +1,163 @@
+% =====================================================================
+%  comum.tex - paleta, caixas e desenhos compartilhados
+%  Usado por Canvas_PrismaUX.tex, Apresentacao_PrismaUX.tex e
+%  Roteiro_Fala_PrismaUX.tex. O texto fica em conteudo.tex.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+%  Paleta (a mesma das entregas anteriores; cores das áreas = slide 56)
+% ---------------------------------------------------------------------
+\definecolor{navy}{HTML}{1E3A8A}
+\definecolor{navytext}{HTML}{1F2F5C}
+\definecolor{bodytext}{HTML}{374151}
+\definecolor{subtle}{HTML}{4B5563}
+\definecolor{gridline}{HTML}{9CA3AF}
+\definecolor{secbg}{HTML}{E8EDF5}
+\definecolor{azul}{HTML}{1E3A8A}
+\definecolor{azulbg}{HTML}{E6ECF7}
+\definecolor{laranja}{HTML}{E67E22}
+\definecolor{laranjatx}{HTML}{B45309}
+\definecolor{laranjabg}{HTML}{FCEBDD}
+\definecolor{verde}{HTML}{0F7B5F}
+\definecolor{verdebg}{HTML}{DDF0EA}
+\definecolor{dor}{HTML}{DC2626}
+\definecolor{dorbg}{HTML}{FDE8E8}
+
+% ---------------------------------------------------------------------
+%  Caixa de área do canvas: \begin{area}{cor}{fundo}{número}{título}
+% ---------------------------------------------------------------------
+\newlength{\alturaarea}\setlength{\alturaarea}{10cm}
+\newtcolorbox{area}[4]{enhanced, colframe=#1, colback=#2!45!white,
+  boxrule=1.1pt, arc=3pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries, coltitle=white, colbacktitle=#1,
+  title={\large #3.\ #4}, height=\alturaarea, valign=top,
+  before upper={\setlength{\parskip}{3pt}}}
+
+% Caixa simples com título (slides e roteiro): \begin{cartao}{cor}{título}
+\newtcolorbox{cartao}[2]{enhanced, colframe=#1, colback=white,
+  boxrule=0.8pt, arc=2.5pt, left=5pt, right=5pt, top=3pt, bottom=3pt,
+  fonttitle=\bfseries\small, coltitle=white, colbacktitle=#1,
+  title={#2}}
+
+% Destaque de uma frase (fundo colorido, sem título): \destaque{cor}{texto}
+\newcommand{\destaque}[2]{%
+  \begin{tcolorbox}[enhanced, colframe=#1, colback=#1!10!white,
+    boxrule=0pt, leftrule=3pt, arc=0pt, left=6pt, right=6pt,
+    top=3pt, bottom=3pt]#2\end{tcolorbox}}
+
+\newcommand{\rotulo}[1]{\textbf{\color{navytext}#1}}
+
+% ---------------------------------------------------------------------
+%  Matriz grau x tipo (slide 14) com a célula da equipe marcada
+%  \matrizgrau{escala}
+% ---------------------------------------------------------------------
+\newcommand{\matrizgrau}[1]{%
+\begin{tikzpicture}[scale=#1, every node/.style={transform shape,
+    font=\sffamily\small}]
+  \def\cw{3.1}\def\ch{0.62}\def\lw{2.85}
+  % cabeçalho
+  \fill[navy] (0,0) rectangle (\lw+2*\cw,\ch);
+  \node[white,font=\sffamily\small\bfseries] at (\lw/2,\ch/2) {Tipo / Grau};
+  \node[white,font=\sffamily\small\bfseries] at (\lw+\cw/2,\ch/2) {Incremental};
+  \node[white,font=\sffamily\small\bfseries] at (\lw+1.5*\cw,\ch/2) {Radical};
+  \foreach \t [count=\i] in {Produto,Processo,Marketing,Organizacional}{
+    \draw[gridline] (0,-\i*\ch) -- (\lw+2*\cw,-\i*\ch);
+    \node[anchor=west,text=navytext,font=\sffamily\small\bfseries]
+      at (0.1,-\i*\ch+\ch/2) {\t};
+  }
+  % célula marcada: Produto x Incremental
+  \fill[laranja!25] (\lw+0.05,-\ch+0.04) rectangle (\lw+\cw-0.05,-0.04);
+  \draw[laranja,line width=1.3pt] (\lw+0.05,-\ch+0.04) rectangle (\lw+\cw-0.05,-0.04);
+  \node[font=\sffamily\small\bfseries,text=laranjatx] at (\lw+\cw/2,-\ch/2)
+    {\FilaNome};
+  % célula secundária: Processo x Incremental (o RU planeja pela previsão)
+  \draw[laranja,dashed,line width=1pt] (\lw+0.05,-2*\ch+0.04) rectangle (\lw+\cw-0.05,-\ch-0.04);
+  \node[font=\sffamily\scriptsize\bfseries,text=laranjatx] at (\lw+\cw/2,-1.5*\ch)
+    {previsão no preparo};
+  % demais células: pontos
+  \foreach \i in {1,2,3,4}{\foreach \j in {0,1}{
+    \pgfmathtruncatemacro{\pulacel}{((\i==1 && \j==0) || (\i==2)) ? 1 : 0}
+    \ifnum\pulacel=0
+      \node[gridline] at (\lw+\j*\cw+\cw/2,-\i*\ch+\ch/2) {--};
+    \fi}}
+  % exemplo de radical (para contraste)
+  \node[font=\sffamily\scriptsize,text=subtle,align=center] at
+    (\lw+1.5*\cw,-2*\ch+\ch/2) {reserva por horário\\(elimina a fila)};
+  \draw[gridline] (\lw,\ch) -- (\lw,-4*\ch);
+  \draw[gridline] (\lw+\cw,\ch) -- (\lw+\cw,-4*\ch);
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+%  Matriz tempo x espaço (Johansen, 1988; slide 41)
+%  \matrizte{escala}: célula principal em verde, secundária tracejada
+% ---------------------------------------------------------------------
+\newcommand{\matrizte}[1]{%
+\begin{tikzpicture}[scale=#1, every node/.style={transform shape,
+    font=\sffamily\small, align=center}]
+  \def\w{3.4}\def\h{1.25}
+  \node[font=\sffamily\scriptsize\bfseries,text=subtle] at (\w/2,2*\h+0.25) {mesmo lugar};
+  \node[font=\sffamily\scriptsize\bfseries,text=subtle] at (1.5*\w,2*\h+0.25) {lugares diferentes};
+  \node[font=\sffamily\scriptsize\bfseries,text=subtle,anchor=east] at (-0.08,1.5*\h) {mesmo\\tempo};
+  \node[font=\sffamily\scriptsize\bfseries,text=subtle,anchor=east] at (-0.08,0.5*\h) {tempos\\diferentes};
+  % células
+  \draw[gridline,fill=secbg!60] (0,\h) rectangle (\w,2*\h);
+  \draw[gridline,fill=secbg!60] (0,0) rectangle (\w,\h);
+  \draw[verde,dashed,line width=1.1pt,fill=verdebg!70] (\w,\h) rectangle (2*\w,2*\h);
+  \draw[verde,line width=1.6pt,fill=verdebg] (\w,0) rectangle (2*\w,\h);
+  \node[text=subtle] at (\w/2,1.5*\h) {oficina\\presencial};
+  \node[text=subtle] at (\w/2,0.5*\h) {mural,\\sala de projeto};
+  \node[text=verde] at (1.5*\w,1.5*\h) {\textbf{1 reunião online}\\[-1pt]\textbf{por semana}};
+  \node[text=verde] at (1.5*\w,0.5*\h) {\textbf{NOSSA CÉLULA}\\[-1pt]Teams, Trello, FigJam};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+%  Triângulo 3C (Ellis, Gibbs e Rein, 1991; Fuks et al., 2008; slide 42)
+%  \tresC{escala}
+% ---------------------------------------------------------------------
+\newcommand{\tresC}[1]{%
+\begin{tikzpicture}[scale=#1, every node/.style={transform shape,
+    font=\sffamily\small, align=center},
+    caixa/.style={draw, rounded corners=3pt, line width=1pt,
+      inner sep=4pt, minimum width=4.2cm}]
+  \node[caixa, draw=verde, fill=verdebg] (coop) at (0,2.35)
+    {\textbf{Cooperação}: produzir juntos\\\CoopFerr\\[-1pt]{\scriptsize\CoopQuem}};
+  \node[caixa, draw=azul, fill=azulbg] (com) at (-2.9,0)
+    {\textbf{Comunicação}\\\ComFerr\\[-1pt]{\scriptsize\ComQuem}};
+  \node[caixa, draw=laranja, fill=laranjabg] (coord) at (2.9,0)
+    {\textbf{Coordenação}\\\CoordFerr\\[-1pt]{\scriptsize\CoordQuem}};
+  \draw[-{Stealth[length=2.5mm]}, gridline, line width=0.9pt] (com) -- (coord);
+  \draw[-{Stealth[length=2.5mm]}, gridline, line width=0.9pt] (coord) -- (coop);
+  \draw[-{Stealth[length=2.5mm]}, gridline, line width=0.9pt] (coop) -- (com);
+  \node[font=\sffamily\scriptsize\bfseries, text=navytext] at (0,0.95) {percepção};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+%  Arquitetura da Fila Viva: medição (hardware) -> previsão -> uso
+%  \arquitetura  (largura natural cerca de 25 cm; use \resizebox)
+% ---------------------------------------------------------------------
+\newcommand{\arquitetura}{%
+\begin{tikzpicture}[font=\sffamily\small,
+    bloco/.style={draw, rounded corners=3pt, line width=1pt, align=center,
+      inner sep=4pt, minimum height=2.15cm},
+    saida/.style={draw, rounded corners=3pt, line width=1pt, align=center,
+      inner sep=4pt, minimum height=1.0cm, text width=4.3cm,
+      draw=verde, fill=verdebg},
+    seta/.style={-{Stealth[length=2.6mm]}, line width=1pt, color=subtle},
+    etapa/.style={font=\sffamily\scriptsize\bfseries}]
+  \node[bloco, draw=azul, fill=azulbg, text width=5.2cm] (sen) at (0,0) {\ArqSensores};
+  \node[bloco, draw=azul, fill=azulbg, text width=3.0cm] (esp) at (5.1,0) {\ArqEsp};
+  \node[bloco, draw=azul, fill=azulbg, text width=4.6cm] (srv) at (9.9,0) {\ArqServidor};
+  \node[bloco, draw=laranja, fill=laranjabg, text width=5.6cm] (mod) at (16.3,0) {\ArqModelo};
+  \node[saida, anchor=south west] (app) at (20.1,0.07) {\ArqApp};
+  \node[saida, anchor=north west] (ru) at (20.1,-0.07) {\ArqRU};
+  \draw[seta] (sen) -- (esp);
+  \draw[seta] (esp) -- (srv);
+  \draw[seta] (srv) -- node[above, font=\sffamily\scriptsize] {histórico} (mod);
+  \draw[seta] (mod.east) -- (app.west);
+  \draw[seta] (mod.east) -- (ru.west);
+  \draw[seta] (srv.north) -- ++(0,0.3) -| node[pos=0.25, above,
+    font=\sffamily\scriptsize] {fila ao vivo (a cada 30 s)} (app.north);
+  \node[etapa, text=azul] at (5.1,-1.4) {1. MEDIR (hardware)};
+  \node[etapa, text=laranjatx] at (16.3,-1.4) {2. PREVER (dados)};
+  \node[etapa, text=verde] at (22.5,-1.4) {3. USAR};
+\end{tikzpicture}}

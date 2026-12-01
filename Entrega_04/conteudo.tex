@@ -1,0 +1,248 @@
+% =====================================================================
+%  conteudo.tex - FONTE ÚNICA do texto da Entrega 4
+%  Canvas, slides e roteiro de fala leem daqui. Edite só este arquivo.
+%  Os números e citações da Bia são fictícios (o roteiro permite).
+% =====================================================================
+
+% ---------------------------------------------------------------------
+%  Equipe (a mesma das Entregas 1 a 3)
+% ---------------------------------------------------------------------
+\newcommand{\equipenome}{Prisma UX Design}
+\newcommand{\dataentrega}{03/12/2026}
+\newcommand{\integrantes}{Wilson Ribeiro de Andrade Filho (líder) \textbullet\
+  José Mendes de Sousa \textbullet\ José Lucas Lira \textbullet\
+  Ana Flávia de Oliveira \textbullet\ Emanuel Simões Campos \textbullet\
+  Iago Alves de Oliveira}
+\newcommand{\tabelaintegrantes}{%
+  Wilson Ribeiro de Andrade Filho {\scriptsize\color{subtle}(líder)} & 12311ECP006 \\
+  José Mendes de Sousa      & 12211ECP012 \\
+  José Lucas Lira           & 12411ECP005 \\
+  Ana Flávia de Oliveira    & 12411ECP025 \\
+  Emanuel Simões Campos     & 12311ECP031 \\
+  Iago Alves de Oliveira    & 11811ECP006 \\}
+
+% ---------------------------------------------------------------------
+%  Link do quadro eletrônico (Miro/FigJam). Vazio = aviso no PDF.
+%  Cole a URL entre as chaves, sem # nem %.
+% ---------------------------------------------------------------------
+\newcommand*{\linkquadro}{}
+
+% ---------------------------------------------------------------------
+%  Área 1. Problema e partes interessadas (slide 15)
+% ---------------------------------------------------------------------
+\newcommand{\FilaNome}{Fila Viva}
+\newcommand{\AreaProblema}{A Bia sai do laboratório com pouco tempo e
+  \textbf{não sabe se a fila do RU está grande}: chega no pico, espera
+  \textbf{até 30 minutos} e volta atrasada, ou desiste e fica sem almoçar.}
+\newcommand{\AreaPartes}{%
+  \begin{itemize}
+    \item \textbf{Estudantes}, inclusive quem não tem celular;
+    \item \textbf{funcionários} da catraca e da cozinha;
+    \item \textbf{gestão do RU} e assistência estudantil;
+    \item \textbf{TI da universidade}, dona dos dados da catraca.
+  \end{itemize}}
+\newcommand{\AreaPartesCurta}{\textbf{Estudantes} (inclusive sem celular)
+  \textbullet\ \textbf{funcionários} da catraca e da cozinha \textbullet\
+  \textbf{gestão do RU} \textbullet\ \textbf{TI} da universidade.}
+\newcommand{\AreaOrigem}{Achado da nossa entrevista (Entrega 3): ``Pergunto
+  no grupo da turma se a fila tá grande.''}
+
+% ---------------------------------------------------------------------
+%  Área 2. Ideia e classificação (slides 6 a 14)
+% ---------------------------------------------------------------------
+\newcommand{\AreaIdeia}{\textbf{\FilaNome}: \textbf{sensores sem câmera}
+  medem a fila do RU ao vivo, um \textbf{modelo prevê} a fila pelo cardápio,
+  dia e calendário, e o app sugere o \textbf{melhor horário} (aviso opcional).}
+\newcommand{\AreaGrau}{\textbf{Incremental}: melhora o serviço que já existe;
+  a fila continua, só que medida, prevista e menor no pico. Radical seria
+  eliminar a fila (reserva por horário).}
+\newcommand{\AreaTipo}{\textbf{Produto} (app e sensores: serviço novo para
+  a Bia) e \textbf{processo} (o RU passa a planejar preparo e caixas pela
+  previsão).}
+\newcommand{\AreaJustif}{É \textbf{inovação, não só novidade}: é nova no RU,
+  é \textbf{implementável} em 8 semanas sem custo para o RU (kits da FEELT e
+  dados que já existem) e \textbf{gera valor medível}: espera e sobra de
+  comida.}
+
+% ---------------------------------------------------------------------
+%  Detalhe da área 2: hardware (medição ao vivo) e análise de dados
+%  (previsão). Usado na faixa do canvas e no slide "Como funciona".
+% ---------------------------------------------------------------------
+% Caixas do diagrama de arquitetura (\arquitetura, em comum.tex)
+\newcommand{\ArqSensores}{\textbf{Sensores sem câmera}\\
+  barreira infravermelha: chegadas\\catraca: saídas\\
+  3 sensores de distância (ToF)}
+\newcommand{\ArqEsp}{\textbf{ESP32}\\envia a cada 30 s\\Wi-Fi da UFU (MQTT)}
+\newcommand{\ArqServidor}{\textbf{Servidor da TI}\\
+  fila = chegadas $-$ saídas\\espera $\approx$ fila $\div$ ritmo da catraca}
+\newcommand{\ArqModelo}{\textbf{Modelo de previsão}\\
+  entra: cardápio, dia da semana,\\horário, calendário, clima, histórico\\
+  sai: fila a cada 15 min}
+\newcommand{\ArqApp}{\textbf{App e painel}: fila,\\previsão e melhor horário}
+\newcommand{\ArqRU}{\textbf{Gestão do RU}: quanto\\preparar e quantos caixas}
+% Variáveis do modelo (para chips/listas)
+\newcommand{\PredVariaveis}{%
+  \begin{itemize}
+    \item \textbf{Cardápio}: prato principal, opção vegetariana, sobremesa;
+    \item \textbf{dia da semana} e \textbf{faixa de 15 min};
+    \item \textbf{calendário acadêmico}: provas, feriados, vésperas, férias;
+    \item \textbf{clima}: chuva e temperatura (dados públicos do INMET);
+    \item \textbf{fila recente}: últimos 15 min e mesma faixa da semana anterior;
+    \item \textbf{eventos} no campus.
+  \end{itemize}}
+% Análise de dados em 4 passos
+\newcommand{\PredPassos}{%
+  \begin{enumerate}
+    \item \textbf{Dados}: histórico da catraca (já existe), 4 semanas de
+      sensores e o cardápio publicado.
+    \item \textbf{Referência simples}: média da fila por dia da semana e faixa
+      de 15 min.
+    \item \textbf{Modelo}: árvores de decisão com \textit{gradient boosting};
+      a importância das variáveis mostra o que enche o RU (por exemplo, o
+      prato do dia).
+    \item \textbf{Validação}: treina nas semanas antigas e testa nas 4
+      últimas; meta: erro médio (MAE) de até 3 min e melhor que a referência.
+      Retreino semanal.
+  \end{enumerate}}
+
+% ---------------------------------------------------------------------
+%  Área 3. Valor compartilhado (slides 15 e 16)
+% ---------------------------------------------------------------------
+\newcommand{\ValorEst}{escolhem a hora e esperam menos (meta: de 30 para
+  menos de 10 min no pico); menos atraso e menos refeição perdida.}
+\newcommand{\ValorRU}{a previsão pelo cardápio diz \textbf{quanto
+  preparar} e quantos caixas abrir; o movimento se espalha para fora do pico e
+  a catraca alivia.}
+\newcommand{\ValorSoc}{produção ajustada à previsão: menos comida jogada
+  fora (\textbf{ODS 12}) e mais estudantes alimentados, o que apoia a
+  permanência estudantil.}
+
+% ---------------------------------------------------------------------
+%  Área 4. Verificação ética: as 5 perguntas do slide 28
+% ---------------------------------------------------------------------
+\newcommand{\EticaQa}{\textbf{Quem é afetado?} Estudantes, inclusive quem não
+  usa o app, e os funcionários, que veem o pico mudar de horário.}
+\newcommand{\EticaQb}{\textbf{Quem fica de fora?} Quem não tem celular ou usa
+  leitor de tela: \textbf{painel na entrada do RU} com o mesmo dado e app
+  acessível, sem login.}
+\newcommand{\EticaQc}{\textbf{Que dados?} Os sensores contam pessoas
+  \textbf{sem câmera}: sem imagem, nome nem localização; o modelo usa só
+  totais. O aviso é opcional.}
+\newcommand{\EticaQd}{\textbf{Induz escolhas?} Sem falsa urgência; a
+  previsão aparece sempre em faixa (``8 a 12 min''), marcada como previsão, e
+  há no máximo 1 aviso por dia.}
+\newcommand{\EticaQe}{\textbf{Pior uso?} Trocar os sensores por câmeras
+  para vigiar quem come, ou o \textbf{efeito manada} dos avisos. Câmera fica
+  proibida no projeto.}
+\newcommand{\EticaRisco}{um aviso para todos ao mesmo tempo cria
+  \textbf{um novo pico} (efeito manada).}
+\newcommand{\EticaMitig}{avisos \textbf{escalonados em lotes pequenos}, no
+  horário escolhido pela pessoa, e o \textbf{painel físico} com a mesma
+  informação.}
+
+% ---------------------------------------------------------------------
+%  Área 5. Plano de colaboração (slides 38 a 53)
+%  Ferramenta e responsável de cada função do modelo 3C
+% ---------------------------------------------------------------------
+\newcommand{\Celula}{\textbf{Tempos diferentes, lugares diferentes}
+  (assíncrono), com 1 reunião online por semana e 1 ensaio.}
+\newcommand{\ComFerr}{Teams, canal \textit{Decisões}}
+\newcommand{\ComQuem}{Wilson (líder): abre e fecha decisões, publica a entrega}
+\newcommand{\CoordFerr}{Trello: Kanban, limite de 2 em \textit{Fazendo}}
+\newcommand{\CoordQuem}{Emanuel: prazos e responsáveis de cada cartão}
+\newcommand{\CoopFerr}{FigJam (canvas) e Google Docs (textos)}
+\newcommand{\CoopQuem}{Ana Flávia (canvas) e José Mendes (textos)}
+\newcommand{\OutrosPapeis}{Lucas Lira: atas e referências. Iago: slides e
+  ensaio com cronômetro. Todos revisam todas as áreas.}
+\newcommand{\Regras}{%
+  \begin{enumerate}
+    \item Decisão só vale no canal \textit{Decisões}, com ata curta: o quê,
+      quem, até quando.
+    \item Resposta em até 24 h, com mensagem que se explica sozinha
+      (contexto, pedido, prazo).
+    \item Rodada de fala antes de decidir: cada pessoa opina.
+  \end{enumerate}}
+
+% ---------------------------------------------------------------------
+%  Área 6. Apresentação (4 min de fala + 1 de perguntas)
+% ---------------------------------------------------------------------
+\newcommand{\FraseVinte}{``A Bia perde até 30 minutos na fila do RU porque não
+  sabe quando ela está curta. Com a \FilaNome, sensores medem a fila, um modelo
+  prevê o movimento pelo cardápio e pelo dia, e ela escolhe a hora; o RU
+  prepara só o que vai sair.''}
+% Linha do tempo: tempo & quem & parte \\
+\newcommand{\LinhaTempo}{%
+  0:00--0:25 & Wilson      & Frase de 20 s e a dor da Bia \\
+  0:25--1:10 & Ana Flávia  & Ideia: sensores e previsão \\
+  1:10--2:00 & José Mendes & Classificação: grau e tipo \\
+  2:00--2:30 & Emanuel     & Valor compartilhado \\
+  2:30--3:00 & Iago        & Ética: risco e mitigação \\
+  3:00--4:00 & Lucas Lira  & Colaboração: matriz, 3C, regras \\
+  4:00--5:00 & Wilson (mediação) & Perguntas \\}
+
+% ---------------------------------------------------------------------
+%  Falas completas (usadas no roteiro interno; cerca de 130 palavras/min)
+% ---------------------------------------------------------------------
+\newcommand{\FalaWilson}{Olá, turma! Somos a Prisma UX Design. A Bia tem 20
+  anos, estuda à noite e almoça no RU. Sem saber se a fila está grande, ela
+  chega no pico, espera até 30 minutos e volta atrasada, ou desiste de
+  almoçar. Isso afeta os estudantes, os funcionários, a gestão do RU e a TI
+  da universidade.}
+\newcommand{\FalaAna}{Nossa ideia é a Fila Viva, em duas partes. Primeiro,
+  medir: uma barreira infravermelha conta quem entra na fila, a catraca conta
+  quem sai, e a diferença é a fila agora. Tudo sem câmera; um ESP32 manda os
+  dados a cada 30 segundos. Segundo, prever: um modelo aprende com o histórico
+  da catraca e com o cardápio, o dia da semana, o calendário e o clima, e
+  estima a fila das próximas horas. O app mostra a fila, a previsão e o melhor
+  horário. E o RU usa a mesma previsão para decidir quanto preparar.}
+\newcommand{\FalaJose}{Classificamos a Fila Viva como inovação incremental.
+  Mesmo com sensores e previsão, a fila continua existindo: ela fica medida,
+  prevista e menor no pico. Radical seria eliminar a fila, como reservar a
+  refeição por horário. Quanto ao tipo, é produto, porque é um serviço novo
+  para a Bia, e é processo, porque o RU passa a planejar o preparo pela
+  previsão. E é inovação, não só novidade, pelos três critérios do Manual de
+  Oslo: é nova no RU, dá para implementar em oito semanas sem custo para o RU,
+  com kits dos laboratórios da FEELT e dados que já existem, e gera valor
+  medido: a espera no pico e a sobra de comida.}
+\newcommand{\FalaEmanuel}{Quem ganha o quê? Os estudantes escolhem a hora e
+  esperam menos: nossa meta é baixar a espera no pico de 30 para menos de 10
+  minutos. O RU sabe, pelo cardápio do dia, quanto preparar e quantos caixas
+  abrir. E a sociedade ganha com menos comida jogada fora, o ODS 12, e mais
+  estudantes alimentados.}
+\newcommand{\FalaIago}{Nas perguntas éticas: quem pode ficar de fora? Quem
+  não tem celular ou usa leitor de tela; para eles, um painel na entrada
+  mostra o mesmo dado. Que dados? Os sensores contam pessoas sem câmera e sem
+  nome, e a previsão aparece sempre como faixa. O maior risco é o efeito
+  manada: um aviso para todos cria um novo pico. A mitigação são avisos em
+  lotes pequenos e escalonados.}
+\newcommand{\FalaLucas}{Por fim, como a equipe trabalhou. Ficamos na célula
+  tempos diferentes e lugares diferentes, com uma reunião online por semana e
+  um ensaio. No modelo 3C, cada função tem uma ferramenta e um responsável.
+  Comunicação: canal Decisões no Teams, com o Wilson. Coordenação: Kanban no
+  Trello, com limite de dois cartões em Fazendo, com o Emanuel. Cooperação:
+  o canvas no FigJam, com a Ana Flávia, e os textos no Google Docs, com o
+  José Mendes. Eu fiz as atas, e o Iago, os slides e o ensaio. Seguimos três
+  regras: decisão só vale no canal Decisões, com ata; resposta em até 24
+  horas; e rodada de fala antes de decidir. Obrigado! Abrimos para perguntas.}
+
+% ---------------------------------------------------------------------
+%  Referências (ABNT NBR 6023, ordem alfabética)
+% ---------------------------------------------------------------------
+\newcommand{\ListaReferencias}{%
+  \item BRIGNULL, H. \textbf{Deceptive patterns}. 2010. Disponível em:
+    https://www.deceptive.design. Acesso em: 30 nov. 2026.
+  \item CARRIJO, R. \textbf{Design colaborativo}: aula 7, inovação, design e
+    colaboração. Uberlândia: UFU, Faculdade de Engenharia Elétrica, 2026.
+    Slides de aula.
+  \item ELLIS, C. A.; GIBBS, S. J.; REIN, G. Groupware: some issues and
+    experiences. \textbf{Communications of the ACM}, v. 34, n. 1, p. 39-58, 1991.
+  \item FRIEDMAN, J. H. Greedy function approximation: a gradient boosting
+    machine. \textbf{The Annals of Statistics}, v. 29, n. 5, p. 1189-1232, 2001.
+  \item FUKS, H. et al. The 3C collaboration model. \textit{In}:
+    \textbf{Encyclopedia of e-collaboration}. Hershey: IGI Global, 2008.
+  \item LITTLE, J. D. C. A proof for the queuing formula: L = $\lambda$W.
+    \textbf{Operations Research}, v. 9, n. 3, p. 383-387, 1961.
+  \item OCDE; FINEP. \textbf{Manual de Oslo}: diretrizes para coleta e
+    interpretação de dados sobre inovação. 3. ed. Rio de Janeiro: Finep, 2005.
+  \item PORTER, M. E.; KRAMER, M. R. Creating shared value. \textbf{Harvard
+    Business Review}, v. 89, n. 1/2, p. 62-77, 2011.}
