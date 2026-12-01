@@ -1,0 +1,170 @@
+% =====================================================================
+%  Roteiro de fala - Entrega 4 (USO INTERNO, não vai ao Teams)
+%  Falas, ensaio, perguntas prováveis, checklist, postagem e quadro.
+%  Compilar: latexmk -pdf -interaction=nonstopmode Roteiro_Fala_PrismaUX.tex
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage[a4paper,top=1.6cm,bottom=1.6cm,left=1.7cm,right=1.7cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,array,enumitem,amssymb}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\input{comum}
+\input{conteudo}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=1.3em,itemsep=2pt}
+\arrayrulecolor{gridline}
+\color{bodytext}
+
+% Bloco de fala: {tempo}{quem}{parte}{slide}{texto}
+\newcommand{\fala}[5]{%
+  \begin{tcolorbox}[enhanced, colframe=navy, colback=white, boxrule=0.7pt,
+    arc=2pt, left=6pt, right=6pt, top=3pt, bottom=4pt,
+    fonttitle=\bfseries\small, coltitle=white, colbacktitle=navy,
+    title={#1 \textbullet\ #2 \hfill #3 \textbullet\ #4}]
+  #5
+  \end{tcolorbox}}
+\newcommand{\caixa}{$\square$\ }
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced, colback=navy, colframe=navy, arc=0pt, boxrule=0pt,
+  borderline south={2.5pt}{0pt}{laranja}, left=8pt, top=5pt, bottom=5pt]
+\color{white}
+{\small\bfseries Roteiro 4 \textbullet\ USO INTERNO (não publicar no Teams)\par}
+{\Large\bfseries Roteiro de fala: \FilaNome\par}
+{\small \equipenome\ \textbullet\ apresentação em \dataentrega\ \textbullet\
+ 4 min de fala + 1 min de perguntas\par}
+\end{tcolorbox}
+
+\section*{1. Linha do tempo}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}l l X l@{}}
+  \rowcolor{secbg}\textbf{Tempo} & \textbf{Quem} & \textbf{Parte} & \textbf{Slide} \\
+  0:00--0:25 & Wilson      & Frase de 20 s e a dor da Bia      & 1 \\
+  0:25--1:10 & Ana Flávia  & Ideia: sensores e previsão        & 1 e 2 \\
+  1:10--2:00 & José Mendes & Classificação: grau e tipo        & 3 \\
+  2:00--2:30 & Emanuel     & Valor compartilhado               & 4 \\
+  2:30--3:00 & Iago        & Ética: risco e mitigação          & 4 \\
+  3:00--4:00 & Lucas Lira  & Colaboração: matriz, 3C, regras   & 5 \\
+  4:00--5:00 & Wilson (mediação) & Perguntas, com o canvas inteiro na tela & canvas \\
+  \hline
+\end{tabularx}
+
+{\small\color{subtle}Texto calculado para cerca de 130 palavras por minuto
+(cerca de 500 palavras no total). Quem passa o slide: Iago, que não fala no
+slide 1. Na troca, quem termina diz o nome de quem continua. A apresentação
+tem 5 slides numerados; durante as perguntas fica na tela o canvas inteiro.\par}
+
+\section*{2. Falas}
+\fala{0:00--0:25}{Wilson}{Problema}{slide 1}{\FalaWilson}
+\fala{0:25--1:10}{Ana Flávia}{Ideia: sensores e previsão}{slides 1 e 2}{\FalaAna\par
+  {\small\color{subtle}Passe para o slide 2 em ``Primeiro, medir''.}}
+\fala{1:10--2:00}{José Mendes}{Classificação}{slide 3}{\FalaJose}
+\fala{2:00--2:30}{Emanuel}{Valor}{slide 4}{\FalaEmanuel}
+\fala{2:30--3:00}{Iago}{Ética}{slide 4}{\FalaIago}
+\fala{3:00--4:00}{Lucas Lira}{Colaboração}{slide 5}{\FalaLucas}
+
+\section*{3. Perguntas prováveis (Wilson distribui)}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{navytext}}p{0.36\linewidth} X@{}}
+  ``Por que não é radical?'' & A fila continua existindo; só fica visível e
+    menor no pico. Radical seria eliminar a fila (reserva por horário).
+    \emph{José Mendes}. \\
+  ``Sensores com orçamento zero?'' & O RU não paga: usamos kits ESP32 e
+    sensores dos laboratórios da FEELT, montados como projeto de extensão.
+    São 1 barreira infravermelha e 3 sensores de distância por fila.
+    \emph{Ana Flávia}. \\
+  ``Por que não usar câmera?'' & Contar basta, e câmera identifica pessoas
+    (LGPD e confiança). Por isso a câmera fica proibida no projeto.
+    \emph{Iago}. \\
+  ``Como a previsão usa o cardápio?'' & O cardápio é publicado antes; o
+    modelo aprende com o histórico da catraca quanto cada prato muda a fila
+    (por exemplo, dia de prato preferido enche mais). \emph{Ana Flávia}. \\
+  ``E se a previsão errar?'' & Ela aparece em faixa e marcada como
+    previsão; a fila ao vivo corrige na hora. Só publicamos o modelo se o
+    erro médio ficar até 3 min e melhor que a média simples.
+    \emph{José Mendes}. \\
+  ``E se a catraca não mandar dados ao vivo?'' & A barreira infravermelha
+    conta as chegadas sozinha; no pior caso, os sensores de distância mostram
+    até onde a fila vai. \emph{Ana Flávia}. \\
+  ``Os avisos não vão lotar o RU de novo?'' & É o nosso risco principal:
+    avisos em lotes pequenos e escalonados, no horário que cada um escolheu,
+    no máximo 1 por dia. \emph{Iago}. \\
+  ``Vocês cooperaram ou colaboraram?'' & Os dois: dividimos a produção
+    (cooperação), mas o problema, a ideia e a classificação foram decididos
+    juntos na reunião semanal, com rodada de fala. \emph{Lucas Lira}. \\
+  ``Como vão medir se funcionou?'' & Espera média no pico, sobra de comida
+    por dia e erro da previsão, antes e depois de 4 semanas de uso.
+    \emph{Emanuel}. \\
+  \hline
+\end{tabularx}
+
+\section*{4. Ensaio e checklist (seção 10 do roteiro)}
+\begin{itemize}[label={}]
+  \item \caixa Duas passadas com cronômetro: a fala fecha em 4:00, e quem
+    passa do tempo corta a própria fala.
+  \item \caixa As seis áreas do canvas estão preenchidas, com a classificação
+    justificada.
+  \item \caixa Todos os 6 integrantes falam um trecho.
+  \item \caixa O link do quadro está em \texttt{conteudo.tex}
+    (\texttt{\textbackslash linkquadro}) e o canvas foi recompilado.
+  \item \caixa PDF do canvas, link (ou captura) e referências publicados no
+    Teams pelo líder até o início da aula de \dataentrega.
+\end{itemize}
+
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+  \rowcolor{secbg}\textbf{Critério (seção 8)} & \textbf{Onde está} & \textbf{Pontos} \\
+  Problema e partes interessadas & Área 1: dor em uma frase e 4 partes interessadas & 2,0 \\
+  Classificação da inovação & Área 2 e faixa 2+: incremental, produto e processo, matriz, 3 critérios & 2,0 \\
+  Valor compartilhado & Área 3: estudantes, RU e sociedade & 1,5 \\
+  Verificação ética & Área 4: 5 perguntas, 1 risco, 1 mitigação & 1,5 \\
+  Plano de colaboração & Área 5: célula, 3C com ferramenta e responsável, 3 regras & 2,0 \\
+  Clareza e tempo & Canvas A3 de 1 página; fala de cerca de 4 min & 1,0 \\
+  \hline
+\end{tabularx}\par}
+
+\section*{5. Quadro eletrônico (FigJam ou Miro)}
+\begin{enumerate}
+  \item Ana Flávia cria um quadro chamado ``\equipenome\ \textendash\ Canvas
+    \FilaNome'' no FigJam (ou no Miro).
+  \item Arraste para o quadro o arquivo \texttt{Canvas\_PrismaUX.png}
+    (1 página, 150 dpi) e trave a imagem (\emph{Lock}).
+  \item Ao lado, cada integrante cola um post-it com o próprio nome e o seu
+    trecho da fala; isso mostra quem fez o quê.
+  \item \emph{Share} $\rightarrow$ acesso ``qualquer pessoa com o link pode
+    ver'' $\rightarrow$ copie o link.
+  \item Cole o link em \texttt{conteudo.tex}, em
+    \texttt{\textbackslash linkquadro}, sem \texttt{\#} nem \texttt{\%}.
+    Recompile o canvas e a apresentação. Se o link não sair a tempo, publique
+    uma captura de tela do quadro.
+\end{enumerate}
+
+\section*{6. Texto da postagem no Teams (Wilson)}
+\begin{tcolorbox}[colback=secbg, colframe=gridline, boxrule=0.5pt, arc=2pt]
+\small
+\textbf{\equipenome}\\
+Roteiro 4 \textendash\ Canvas de Inovação Colaborativa: \FilaNome\ (app do RU)\\
+Integrantes: \integrantes\\[3pt]
+1. Canvas preenchido (PDF de 1 página): Canvas\_PrismaUX.pdf\\
+2. Quadro eletrônico: [link do FigJam/Miro] (ou captura em anexo)\\
+3. Referências (ABNT): no rodapé do canvas e no último slide de
+Apresentacao\_PrismaUX.pdf
+\end{tcolorbox}
+
+\end{document}

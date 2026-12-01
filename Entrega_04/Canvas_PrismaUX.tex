@@ -1,0 +1,247 @@
+% =====================================================================
+%  Canvas de Inovação Colaborativa (Roteiro 4) - caso do app do RU
+%  Design Colaborativo - FEELT31623 - UFU - Prof. Renato Carrijo - 2026/2
+%  Compilar: latexmk -pdf -interaction=nonstopmode Canvas_PrismaUX.tex
+%  PNG para o Miro/FigJam:
+%    pdftoppm -r 150 -png -singlefile Canvas_PrismaUX.pdf Canvas_PrismaUX
+%  Texto: conteudo.tex. Estilo: comum.tex.
+% =====================================================================
+\documentclass[10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage[a3paper,landscape,margin=0.75cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,array,enumitem,multicol}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Canvas de Inovação Colaborativa - Fila Viva},
+            pdfauthor={Prisma UX Design}}
+
+\input{comum}
+\input{conteudo}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=1.3em,topsep=1pt,itemsep=1.5pt}
+\arrayrulecolor{gridline}
+\color{bodytext}
+
+\newcommand{\alturaA}{8.65cm}\newcommand{\alturaB}{9.3cm}
+\newcommand{\colw}{\dimexpr(\linewidth-0.62cm)/3\relax}
+\newcommand{\vao}{\hspace{0.3cm}}
+\newcommand{\icone}[2]{{\color{#1}\large#2}\,}
+
+\begin{document}
+
+% ---------------------------------------------------------------------
+%  Faixa de título
+% ---------------------------------------------------------------------
+\begin{tcolorbox}[enhanced, colback=navy, colframe=navy, arc=0pt,
+  boxrule=0pt, left=10pt, right=10pt, top=3pt, bottom=3pt,
+  borderline south={3pt}{0pt}{laranja}]
+\color{white}
+\begin{minipage}[c]{0.56\linewidth}
+  {\footnotesize\bfseries UFU \textbullet\
+   Faculdade de Engenharia Elétrica \textbullet\ Design Colaborativo
+   FEELT31623 \textbullet\ Prof.\ Renato Carrijo \textbullet\ 2026/2\par}
+  \vspace{3pt}
+  {\color{laranja!70!white}\bfseries Roteiro 4 \textbullet\ Canvas de
+   Inovação Colaborativa \textbullet\ App do Restaurante Universitário (RU)\par}
+  \vspace{1pt}
+  {\fontsize{22}{25}\selectfont\bfseries \faStopwatch\ \FilaNome}\quad
+  {\large ver a fila do RU antes de sair, e escolher a hora\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}\raggedleft
+  {\LARGE\bfseries \equipenome\par}
+  \vspace{3pt}
+  {\small \integrantes\par}
+  \vspace{3pt}
+  {\small Persona: Bia, 20 anos, estuda à noite e almoça no RU
+   \textbullet\ 8 semanas \textbullet\ orçamento zero \textbullet\
+   \textbf{\dataentrega}\par}
+\end{minipage}
+\end{tcolorbox}
+
+\vspace{0.18cm}
+
+% ---------------------------------------------------------------------
+%  Faixa: como a Fila Viva funciona (detalhe da área 2)
+% ---------------------------------------------------------------------
+\begin{tcolorbox}[enhanced, colframe=laranja, colback=laranjabg!35!white,
+  boxrule=1.1pt, arc=3pt, left=6pt, right=6pt, top=4pt, bottom=3pt,
+  fonttitle=\bfseries, coltitle=white, colbacktitle=laranja,
+  title={\large 2+. Como a \FilaNome\ funciona: medir com sensores, prever
+  com dados, usar no app e no RU \normalsize(detalhe da área 2)}]
+\begin{minipage}[c]{0.62\linewidth}
+  \resizebox{\linewidth}{!}{\arquitetura}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.365\linewidth}
+  \rotulo{\icone{laranja}{\faChartLine}Análise de dados para prever a fila}
+  {\small\setlist{leftmargin=1.3em,itemsep=0.5pt}\PredPassos\par}
+\end{minipage}
+\end{tcolorbox}
+
+\vspace{0.18cm}
+
+% ---------------------------------------------------------------------
+%  Linha 1: áreas 1, 2 e 3 (item 8: inovação)
+% ---------------------------------------------------------------------
+\setlength{\alturaarea}{\alturaA}%
+\begin{minipage}[t]{\colw}
+\begin{area}{azul}{azulbg}{1}{Problema e partes interessadas}
+  \rotulo{\icone{dor}{\faExclamationCircle}A dor da Bia}\par
+  \AreaProblema
+
+  \destaque{azul}{\small\faComment[regular]\ \AreaOrigem}
+
+  \rotulo{\icone{azul}{\faUsers}Quem é afetado}
+  \AreaPartes
+
+\end{area}
+\end{minipage}\vao
+\begin{minipage}[t]{\colw}
+\begin{area}{laranja}{laranjabg}{2}{Ideia e classificação}
+  \rotulo{\icone{laranja}{\faLightbulb}Ideia}\par
+  \AreaIdeia
+
+  \rotulo{Grau:} \AreaGrau
+
+  \rotulo{Tipo:} \AreaTipo
+
+  \begin{center}\vspace{-2pt}\matrizgrau{0.74}\vspace{-4pt}\end{center}
+
+  \destaque{laranja}{\AreaJustif}
+\end{area}
+\end{minipage}\vao
+\begin{minipage}[t]{\colw}
+\begin{area}{verde}{verdebg}{3}{Valor compartilhado}
+  \rotulo{Quem ganha o quê?} Os três lados ganham, então o valor é
+  compartilhado, não só responsabilidade social.\par\vspace{4pt}
+
+  \begin{tcolorbox}[enhanced, colback=white, colframe=verde, boxrule=0.8pt,
+    arc=2pt, left=5pt, right=5pt, top=4pt, bottom=4pt]
+    \icone{verde}{\faUserGraduate}\rotulo{Estudantes:} \ValorEst
+  \end{tcolorbox}
+  \begin{tcolorbox}[enhanced, colback=white, colframe=verde, boxrule=0.8pt,
+    arc=2pt, left=5pt, right=5pt, top=4pt, bottom=4pt]
+    \icone{verde}{\faUtensils}\rotulo{RU:} \ValorRU
+  \end{tcolorbox}
+  \begin{tcolorbox}[enhanced, colback=white, colframe=verde, boxrule=0.8pt,
+    arc=2pt, left=5pt, right=5pt, top=4pt, bottom=4pt]
+    \icone{verde}{\faGlobeAmericas}\rotulo{Sociedade:} \ValorSoc
+  \end{tcolorbox}
+
+  \vfill
+  {\small\color{subtle}\rotulo{Métricas para validar:} espera média no
+  pico (12h--12h30), sobra de comida por dia e erro da previsão (MAE),
+  antes e depois de 4 semanas de uso.\par}
+\end{area}
+\end{minipage}
+
+\vspace{0.18cm}
+
+% ---------------------------------------------------------------------
+%  Linha 2: áreas 4 (item 9: ética), 5 (item 10: colaboração) e 6
+% ---------------------------------------------------------------------
+\setlength{\alturaarea}{\alturaB}%
+\begin{minipage}[t]{\colw}
+\begin{area}{verde}{verdebg}{4}{Verificação ética}
+  {\small\color{subtle}As cinco perguntas do slide 28:\par}
+  \begin{enumerate}[leftmargin=1.4em]
+    \item \EticaQa
+    \item \EticaQb
+    \item \EticaQc
+    \item \EticaQd
+    \item \EticaQe
+  \end{enumerate}
+  \vfill
+  \begin{tcolorbox}[enhanced, colback=dorbg, colframe=dor, boxrule=0.8pt,
+    arc=2pt, left=5pt, right=5pt, top=3pt, bottom=3pt]
+    \icone{dor}{\faExclamationTriangle}\textbf{\color{dor}Risco:} \EticaRisco
+  \end{tcolorbox}
+  \begin{tcolorbox}[enhanced, colback=white, colframe=verde, boxrule=0.8pt,
+    arc=2pt, left=5pt, right=5pt, top=3pt, bottom=3pt]
+    \icone{verde}{\faCheckCircle}\textbf{\color{verde}Mitigação:} \EticaMitig
+  \end{tcolorbox}
+\end{area}
+\end{minipage}\vao
+\begin{minipage}[t]{\colw}
+\begin{area}{azul}{azulbg}{5}{Plano de colaboração da equipe}
+  \begin{minipage}[c]{0.36\linewidth}\raggedright
+    \rotulo{Matriz tempo e espaço}\par\vspace{2pt}
+    \Celula
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.62\linewidth}\raggedleft\matrizte{0.78}\end{minipage}
+  \par\vspace{4pt}
+  \rotulo{Modelo 3C: ferramenta e responsável por função}\par\vspace{1pt}
+  {\small
+  \begin{tabularx}{\linewidth}{@{}>{\bfseries\color{navytext}}l X@{}}
+    \hline
+    Comunicação & \ComFerr. \ComQuem. \\
+    Coordenação & \CoordFerr. \CoordQuem. \\
+    Cooperação  & \CoopFerr. \CoopQuem. \\
+    Outros      & \OutrosPapeis \\ \hline
+  \end{tabularx}\par}
+  \vspace{3pt}
+  \rotulo{Três regras de comunicação}
+  {\small\Regras}
+\end{area}
+\end{minipage}\vao
+\begin{minipage}[t]{\colw}
+\begin{area}{laranja}{laranjabg}{6}{Apresentação (4 + 1 min)}
+  \rotulo{\icone{laranja}{\faMicrophone}Frase de 20 segundos}
+  \destaque{laranja}{\itshape\FraseVinte}
+
+  \rotulo{Roteiro de fala: todos falam}\par\vspace{2pt}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\linewidth}{@{}>{\bfseries}l l X@{}}
+    \rowcolor{laranja!25}\textbf{Tempo} & \textbf{Quem} & \textbf{Parte} \\
+    \LinhaTempo
+    \hline
+  \end{tabularx}
+
+  \vfill
+  {\small\color{subtle}\rotulo{Ensaio:} duas passadas com cronômetro;
+  quem passar do tempo corta a própria fala, não a do colega.\par}
+\end{area}
+\end{minipage}
+
+\vspace{0.18cm}
+
+% ---------------------------------------------------------------------
+%  Rodapé: quadro eletrônico e referências
+% ---------------------------------------------------------------------
+\begin{tcolorbox}[enhanced, colback=secbg, colframe=gridline, boxrule=0.5pt,
+  arc=2pt, left=8pt, right=8pt, top=2pt, bottom=2pt, before skip=0pt]
+\begin{minipage}[c]{0.2\linewidth}
+  \rotulo{\faChalkboard\ Quadro eletrônico}\par
+  {\small
+  \ifx\linkquadro\empty
+    {\color{dor}\bfseries link a definir em conteudo.tex}
+  \else
+    \href{\linkquadro}{\nolinkurl{\linkquadro}}
+  \fi\par}
+  {\scriptsize\color{subtle}Dados fictícios do caso comum do RU.
+  Referências (ABNT) ao lado.\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.785\linewidth}
+  {\scriptsize
+  \setlength{\columnsep}{14pt}\setlength{\multicolsep}{0pt}
+  \begin{multicols}{3}
+  \begin{itemize}[leftmargin=0.8em, label={}, itemindent=-0.8em, itemsep=0.5pt,
+    topsep=0pt]
+    \ListaReferencias
+  \end{itemize}
+  \end{multicols}\par}
+\end{minipage}
+\end{tcolorbox}
+
+\end{document}

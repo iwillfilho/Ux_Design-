@@ -1,0 +1,351 @@
+% =====================================================================
+%  Apresentação do Canvas de Inovação Colaborativa (Roteiro 4)
+%  4 slides = 4 minutos de fala (seção 6 do roteiro) + canvas para perguntas
+%  Compilar DEPOIS do canvas (o slide final inclui Canvas_PrismaUX.pdf):
+%    latexmk -pdf -interaction=nonstopmode Apresentacao_PrismaUX.tex
+%  Texto: conteudo.tex. Estilo: comum.tex.
+% =====================================================================
+\documentclass[aspectratio=169,10pt,xcolor=table]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage[scaled=0.95]{helvet}
+\usepackage{microtype}
+\usepackage{tabularx,array,booktabs,colortbl}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[most]{tcolorbox}
+\hypersetup{pdftitle={Fila Viva - Canvas de Inovação Colaborativa},
+            pdfauthor={Prisma UX Design}}
+
+\input{comum}
+\input{conteudo}
+
+% ---------------------------------------------------------------------
+%  Tema (mesma identidade do seminário da Entrega 3)
+% ---------------------------------------------------------------------
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=bodytext}
+\setbeamercolor{structure}{fg=navy}
+\setbeamertemplate{itemize items}{\color{laranja}\small\textbullet}
+\setbeamertemplate{enumerate items}{\color{navy}\bfseries\insertenumlabel.}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0pt,dp=0pt]{}\end{beamercolorbox}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[navy] (current page.north west) rectangle
+      ([yshift=-0.95cm]current page.north east);
+    \fill[laranja] ([yshift=-0.95cm]current page.north west) rectangle
+      ([yshift=-1.0cm]current page.north east);
+    \node[anchor=west,text=white,font=\large\bfseries]
+      at ([xshift=0.45cm,yshift=-0.48cm]current page.north west)
+      {\insertframetitle};
+    \node[anchor=east,text=white!80!navy,font=\scriptsize\bfseries]
+      at ([xshift=-0.45cm,yshift=-0.48cm]current page.north east)
+      {\insertframesubtitle};
+  \end{tikzpicture}\par\vspace{0.75cm}}
+\setbeamertemplate{footline}{%
+  \hspace{0.45cm}{\color{subtle}\tiny\bfseries\equipenome\ \textbullet\
+  \FilaNome\ \textbullet\ Canvas de Inovação Colaborativa \textbullet\
+  Design Colaborativo FEELT31623}\hfill
+  {\color{navy}\scriptsize\bfseries\insertframenumber}\hspace{0.45cm}
+  \vspace{0.22cm}}
+
+\setlength{\parskip}{0pt}
+\newcommand{\ic}[2]{{\color{#1}#2}\,}
+
+% Mock-up simples da tela do app (TikZ)
+\newcommand{\telaapp}{%
+\begin{tikzpicture}[font=\sffamily]
+  \draw[navytext,line width=1.4pt,rounded corners=9pt,fill=white]
+    (0,0) rectangle (3.5,5.6);
+  \fill[navytext] (1.35,5.38) rectangle (2.15,5.46);
+  \fill[navy] (0.18,4.72) rectangle (3.32,5.18);
+  \node[white,font=\sffamily\scriptsize\bfseries] at (1.75,4.95)
+    {\faStopwatch\ \FilaNome\ \textbullet\ RU};
+  \node[text=subtle,font=\sffamily\tiny] at (1.75,4.5) {fila agora (sensores, há 30 s)};
+  \node[text=verde,font=\sffamily\Large\bfseries] at (1.75,4.12) {8 a 12 min};
+  % barras da previsão
+  \foreach \x/\h/\c in {0/0.35/verde,1/0.75/laranja,2/1.15/dor,3/0.95/laranja,
+                        4/0.55/verde,5/0.3/verde,6/0.2/verde}{
+    \fill[\c!80] (0.42+\x*0.4,2.45) rectangle (0.72+\x*0.4,2.45+\h);}
+  \draw[gridline] (0.32,2.45) -- (3.18,2.45);
+  \foreach \x/\t in {0/11h,2/12h,4/13h,6/14h}{
+    \node[text=subtle,font=\sffamily\tiny] at (0.57+\x*0.4,2.3) {\t};}
+  \node[text=navytext,font=\sffamily\tiny\bfseries] at (1.75,3.78)
+    {previsão: cardápio + dia + horário};
+  % sugestão
+  \draw[verde,fill=verdebg,rounded corners=3pt] (0.25,1.5) rectangle (3.25,2.05);
+  \node[text=verde,font=\sffamily\scriptsize\bfseries] at (1.75,1.78)
+    {melhor horário: 13h10};
+  % aviso opcional
+  \node[text=bodytext,font=\sffamily\tiny,anchor=west] at (0.28,1.12)
+    {Avisar quando a fila cair};
+  \draw[gridline,fill=gridline!40,rounded corners=4pt] (2.6,1.0) rectangle (3.15,1.24);
+  \fill[white] (2.73,1.12) circle (0.1);
+  \node[text=subtle,font=\sffamily\tiny] at (1.75,0.72) {opcional \textbullet\ desligado por padrão};
+  \node[text=subtle,font=\sffamily\tiny] at (1.75,0.4) {sem nome \textbullet\ sem localização};
+\end{tikzpicture}}
+
+\begin{document}
+
+% =====================================================================
+%  Capa (sem número)
+% =====================================================================
+\begin{frame}[plain,noframenumbering]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-3.5cm]current page.north east);
+  \fill[laranja] ([yshift=-3.5cm]current page.north west) rectangle ([yshift=-3.58cm]current page.north east);
+  \node[anchor=north west,text=white,align=left,font=\sffamily]
+    at ([xshift=0.6cm,yshift=-0.4cm]current page.north west)
+    {{\small\bfseries UNIVERSIDADE FEDERAL DE UBERLÂNDIA \textbullet\ Faculdade de Engenharia Elétrica}\\[1pt]
+     {\scriptsize Design Colaborativo \textbullet\ FEELT31623 \textbullet\ Prof.\ Renato Carrijo \textbullet\ 2026/2}\\[10pt]
+     {\small\bfseries\color{laranja!80!white}Roteiro 4 \textbullet\ Canvas de Inovação Colaborativa}\\[2pt]
+     {\fontsize{24}{27}\selectfont\bfseries \faStopwatch\ \FilaNome}\\[2pt]
+     {\normalsize ver a fila do RU antes de sair, e escolher a hora}};
+\end{tikzpicture}
+\vspace*{2.75cm}
+\begin{columns}[T]
+  \begin{column}{0.38\textwidth}
+    {\Large\bfseries\color{navytext}\equipenome\par}
+    \vspace{6pt}
+    {\small Caso comum: aplicativo do\\Restaurante Universitário (RU)\par}
+    \vspace{6pt}
+    {\small Persona: Bia, 20 anos, estuda à noite e almoça no RU\par}
+    \vspace{8pt}
+    {\small\color{subtle}\faCalendar[regular]\ \dataentrega\par}
+  \end{column}
+  \begin{column}{0.56\textwidth}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabularx}{\linewidth}{X r}
+      \textbf{\color{navytext}Integrante} & \textbf{\color{navytext}Matrícula}\\
+      \arrayrulecolor{navy}\hline
+      \tabelaintegrantes
+    \end{tabularx}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+%  1. Problema e ideia (0 a 1 min)
+% =====================================================================
+\begin{frame}{Problema e ideia}{Áreas 1 e 2 do canvas}
+\destaque{laranja}{\small\itshape\FraseVinte}
+\vspace{2pt}
+\begin{columns}[T]
+  \begin{column}{0.36\textwidth}
+    \begin{cartao}{azul}{\faExclamationCircle\ A dor da Bia}
+      \footnotesize\AreaProblema
+    \end{cartao}
+    \begin{cartao}{azul}{\faUsers\ Quem é afetado}
+      \footnotesize\AreaPartesCurta
+    \end{cartao}
+  \end{column}
+  \begin{column}{0.34\textwidth}
+    \begin{cartao}{laranja}{\faLightbulb\ A ideia: \FilaNome}
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item \textbf{Medir}: sensores sem câmera contam a fila ao vivo.
+        \item \textbf{Prever}: um modelo estima a fila pelo cardápio, dia e
+          calendário.
+        \item \textbf{Usar}: melhor horário no app; aviso só se a Bia quiser.
+          O RU prepara pela previsão.
+      \end{itemize}
+    \end{cartao}
+    {\scriptsize\color{subtle}\faComment[regular]\ \AreaOrigem\par}
+  \end{column}
+  \begin{column}{0.22\textwidth}
+    \centering\scalebox{0.82}{\telaapp}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+%  2. Como funciona: sensores e previsão (parte da fala da Ana Flávia)
+% =====================================================================
+\begin{frame}{Como funciona: medir, prever, usar}{Detalhe da área 2}
+\newcommand{\seta}{\raisebox{-1.6cm}{\color{subtle}\Large\faArrowRight}}
+\begin{columns}[T]
+  \begin{column}{0.3\textwidth}
+    \begin{cartao}{azul}{\faMicrochip\ 1. Medir (hardware)}
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{0.5pt}
+        \item \textbf{Barreira infravermelha} conta quem chega; a
+          \textbf{catraca} conta quem sai.
+        \item Fila = chegadas $-$ saídas; espera $\approx$ fila $\div$ ritmo
+          da catraca (lei de Little).
+        \item 3 sensores de distância (ToF) conferem até onde a fila vai.
+        \item \textbf{ESP32} envia a cada 30 s. \textbf{Sem câmera.}
+      \end{itemize}
+    \end{cartao}
+  \end{column}
+  \begin{column}{0.035\textwidth}\seta\end{column}
+  \begin{column}{0.3\textwidth}
+    \begin{cartao}{laranja}{\faChartLine\ 2. Prever (dados)}
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{0.5pt}
+        \item \textbf{Variáveis}: cardápio, dia da semana, faixa de 15 min,
+          calendário acadêmico, clima, fila recente, eventos.
+        \item \textbf{Modelo}: \textit{gradient boosting}, comparado com a
+          média por dia e faixa.
+        \item \textbf{Saída}: fila e espera a cada 15 min, hoje e amanhã.
+      \end{itemize}
+    \end{cartao}
+  \end{column}
+  \begin{column}{0.035\textwidth}\seta\end{column}
+  \begin{column}{0.3\textwidth}
+    \begin{cartao}{verde}{\faMobile*\ 3. Usar}
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{0.5pt}
+        \item \textbf{App e painel}: fila agora, previsão em faixa e melhor
+          horário.
+        \item \textbf{Aviso} opcional, enviado em lotes.
+        \item \textbf{Gestão do RU}: quanto preparar para o cardápio do dia e
+          quantos caixas abrir.
+      \end{itemize}
+    \end{cartao}
+  \end{column}
+\end{columns}
+\vspace{1pt}
+\destaque{laranja}{\footnotesize\textbf{Validação do modelo:} treina com o
+  histórico da catraca (já existe) e 4 semanas de sensores; testa nas 4
+  últimas semanas. Meta: erro médio (MAE) de até 3 min e melhor que a média
+  simples. Retreino semanal.}
+\end{frame}
+
+% =====================================================================
+%  3. Classificação (1 a 2 min)
+% =====================================================================
+\begin{frame}{Classificação: incremental, produto e processo}{Área 2 do canvas}
+\begin{columns}[T]
+  \begin{column}{0.5\textwidth}
+    \centering\matrizgrau{0.76}\par\vspace{8pt}
+    \raggedright\footnotesize
+    \rotulo{Grau:} \AreaGrau\par\vspace{4pt}
+    \rotulo{Tipo:} \AreaTipo
+  \end{column}
+  \begin{column}{0.46\textwidth}
+    \begin{cartao}{laranja}{Por que é inovação, e não só novidade?}
+      \footnotesize
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabularx}{\linewidth}{@{}l X@{}}
+        \ic{verde}{\faCheck}\textbf{Novo} & nada parecido existe hoje no RU. \\
+        \ic{verde}{\faCheck}\textbf{Implementável} & 8 semanas, sem custo
+          para o RU: kits ESP32 da FEELT; catraca, histórico e app já existem. \\
+        \ic{verde}{\faCheck}\textbf{Gera valor} & espera no pico e sobra de
+          comida, medidas antes e depois. \\
+      \end{tabularx}
+      \vspace{2pt}
+      {\scriptsize\color{subtle}Os três critérios do Manual de Oslo (OCDE;
+      FINEP, 2005).\par}
+    \end{cartao}
+    \destaque{dor}{\footnotesize\textbf{Não é radical:} mesmo com sensores e
+      previsão, a fila continua existindo. Radical seria eliminá-la (reserva
+      por horário).}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+%  3. Valor e ética (2 a 3 min)
+% =====================================================================
+\begin{frame}{Valor compartilhado e verificação ética}{Áreas 3 e 4 do canvas}
+\begin{columns}[T]
+  \begin{column}{0.4\textwidth}
+    {\small\rotulo{Quem ganha o quê?}\par}\vspace{3pt}
+    \begin{cartao}{verde}{\faUserGraduate\ Estudantes}
+      \footnotesize Escolhem a hora e esperam menos: de 30 para menos de
+      10 min no pico.
+    \end{cartao}
+    \begin{cartao}{verde}{\faUtensils\ RU}
+      \footnotesize Movimento espalhado e dados de fluxo para planejar
+      caixas e preparo.
+    \end{cartao}
+    \begin{cartao}{verde}{\faGlobeAmericas\ Sociedade}
+      \footnotesize Menos comida jogada fora (ODS 12) e mais estudantes
+      alimentados.
+    \end{cartao}
+  \end{column}
+  \begin{column}{0.56\textwidth}
+    {\small\rotulo{As 5 perguntas éticas}\par}\vspace{1pt}
+    {\scriptsize
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabularx}{\linewidth}{@{}>{\bfseries\color{navytext}}l X@{}}
+      1. Quem é afetado? & Estudantes, inclusive quem não usa o app, e funcionários. \\
+      2. Quem fica de fora? & Sem celular ou com leitor de tela: painel na entrada e app acessível. \\
+      3. Que dados? & Só a contagem da catraca: sem nome nem localização. \\
+      4. Induz escolhas? & Sem falsa urgência; espera em faixa honesta; 1 aviso/dia. \\
+      5. Pior uso? & Vigiar quem come; efeito manada dos avisos. \\
+    \end{tabularx}\par}
+    \vspace{3pt}
+    \begin{tcolorbox}[enhanced, colback=dorbg, colframe=dor, boxrule=0.7pt,
+      arc=2pt, left=4pt, right=4pt, top=2pt, bottom=2pt]
+      \footnotesize\ic{dor}{\faExclamationTriangle}\textbf{\color{dor}Risco:} \EticaRisco
+    \end{tcolorbox}
+    \begin{tcolorbox}[enhanced, colback=verdebg!50!white, colframe=verde, boxrule=0.7pt,
+      arc=2pt, left=4pt, right=4pt, top=2pt, bottom=2pt]
+      \footnotesize\ic{verde}{\faCheckCircle}\textbf{\color{verde}Mitigação:} \EticaMitig
+    \end{tcolorbox}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+%  4. Colaboração (3 a 4 min)
+% =====================================================================
+\begin{frame}{Como a equipe colaborou}{Área 5 do canvas}
+\begin{columns}[T]
+  \begin{column}{0.37\textwidth}
+    {\small\rotulo{Matriz tempo e espaço}\par}\vspace{4pt}
+    \centering\matrizte{0.62}\par\vspace{4pt}
+    \raggedright\scriptsize Assíncrono, com 1 reunião online por semana
+    para decidir e 1 ensaio.
+  \end{column}
+  \begin{column}{0.6\textwidth}
+    {\small\rotulo{Modelo 3C: uma ferramenta e um responsável por função}\par}
+    \vspace{2pt}
+    \centering\tresC{0.6}\par\vspace{2pt}
+    \raggedright{\scriptsize\color{subtle}\OutrosPapeis\par}
+  \end{column}
+\end{columns}
+\vspace{4pt}
+\begin{cartao}{azul}{Três regras de comunicação}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{}X X X@{}}
+    \ic{azul}{\faGavel}Decisão só vale no canal \textit{Decisões}, com ata curta.
+    & \ic{azul}{\faClock[regular]}Resposta em até 24 h, com contexto, pedido e prazo.
+    & \ic{azul}{\faComments[regular]}Rodada de fala: cada pessoa opina antes de decidir. \\
+  \end{tabularx}
+\end{cartao}
+\end{frame}
+
+% =====================================================================
+%  Canvas completo, na tela durante as perguntas (4 a 5 min)
+% =====================================================================
+\begin{frame}[plain,noframenumbering]
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=west] at ([xshift=0.1cm]current page.west)
+    {\includegraphics[height=0.985\paperheight]{Canvas_PrismaUX.pdf}};
+  \node[anchor=south east,fill=navy,text=white,font=\small\bfseries,
+    rounded corners=3pt,inner sep=5pt]
+    at ([xshift=-0.2cm,yshift=0.15cm]current page.south east)
+    {\faQuestionCircle\ Perguntas?};
+\end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+%  Referências (sem número)
+% =====================================================================
+\begin{frame}[noframenumbering]{Referências}{ABNT NBR 6023}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{4pt}
+  \setbeamertemplate{itemize items}{}
+  \ListaReferencias
+\end{itemize}
+\end{frame}
+
+\end{document}
